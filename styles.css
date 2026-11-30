@@ -298,3 +298,4 @@ section[id]{scroll-margin-top:76px}
 .person .duty li{white-space:nowrap;letter-spacing:-.3px}
 @media (max-width:1100px){.person .duty li{white-space:normal}}
 .person{align-content:start}
+.person .pinfo li{letter-spacing:-.4px}
