@@ -299,3 +299,4 @@ section[id]{scroll-margin-top:76px}
 @media (max-width:1100px){.person .duty li{white-space:normal}}
 .person{align-content:start}
 .person .pinfo li{letter-spacing:-.4px}
+.calc-opt+.calc-opt{margin-top:18px}

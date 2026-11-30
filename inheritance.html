@@ -95,6 +95,10 @@
       <div class="calc-row"><input id="amt" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 12.5" aria-describedby="amt-h"><span>억 원</span></div>
       <p class="calc-h" id="amt-h">소수점으로 입력할 수 있습니다. 예: 7억 5천만 원 → 7.5</p>
       <fieldset class="calc-opt">
+        <legend>감액 (해당 시 선택)</legend>
+        <label><input type="checkbox" id="o0"> 아파트 가액만 큰 단순 신고 <small>최대 50% 감액</small></label>
+      </fieldset>
+      <fieldset class="calc-opt">
         <legend>추가 업무 (해당 시 선택)</legend>
         <label><input type="checkbox" id="o1"> 비상장주식 평가 <small>+1,000,000원</small></label>
         <label><input type="checkbox" id="o2"> 피상속인 계좌분석 <small>+1,000,000원</small></label>
@@ -117,7 +121,7 @@
       <tr><td>50억 원 초과 ~ 100억 원 이하</td><td class="r">25,850,000원</td><td>(100억 원 − 재산가액) × 0.22% 차감</td></tr>
       <tr><td>100억 원 초과</td><td class="r">25,850,000원</td><td>100억 원 초과분 × 0.11% 가산</td></tr>
     </table>
-    <p class="note">세무조사 대응은 별도 계약이며 상담 시 미리 안내합니다. 법무사, 감정평가 보수는 별도입니다. 예금, 아파트 1채처럼 단순한 상속은 보수를 감액하며, 재산 구성과 업무 범위에 따라 보수가 조정될 수 있습니다. 최종 보수는 상담 후 계약서에 따릅니다.</p>
+    <p class="note">세무조사 대응은 별도 계약이며 상담 시 미리 안내합니다. 법무사, 감정평가 보수는 별도입니다. 아파트 가액만 큰 단순 신고 건은 보수를 최대 50%까지 감액하며, 재산 구성과 업무 범위에 따라 보수가 조정될 수 있습니다. 최종 보수는 상담 후 계약서에 따릅니다.</p>
   </div>
 <script>
 {
@@ -133,16 +137,18 @@ const calc=()=>{
   let adj=0,rows=[['기본 보수',f(t[1])]];
   if(t[2]){adj=Math.round((t[2]-won)*t[3]/100000);rows.push(['차감: ('+(t[2]/1e8)+'억 원 − 재산가액) × '+(t[3]/1000)+'%','− '+f(adj)]);adj=-adj}
   if(t[4]){adj=Math.round((won-t[4])*t[3]/100000);rows.push(['100억 초과분 × 0.11% 가산','+ '+f(adj)])}
-  let total=t[1]+adj;
+  let total=t[1]+adj,low=null;
+  if($('o0').checked){const d=Math.round(total/2);low=total-d;rows.push(['단순 신고 감액 (최대 50%)','최대 − '+f(d)])}
   const h=Math.max(0,Math.min(20,parseInt($('o3').value)||0));
   if($('o1').checked){total+=1e6;rows.push(['비상장주식 평가','+ 1,000,000원'])}
   if($('o2').checked){total+=1e6;rows.push(['피상속인 계좌분석','+ 1,000,000원'])}
   if(h){total+=h*1e6;rows.push(['조사대상 상속인 '+h+'명','+ '+f(h*1e6)])}
-  $('total').textContent=f(total);
+  if(low!==null)low+=total-(t[1]+adj);
+  $('total').textContent=low!==null?f(low)+' ~ '+f(total):f(total);
   $('bd').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
 };
-['amt','o1','o2','o3'].forEach(id=>$(id).addEventListener('input',calc));
-['o1','o2'].forEach(id=>$(id).addEventListener('change',calc));
+['amt','o0','o1','o2','o3'].forEach(id=>$(id).addEventListener('input',calc));
+['o0','o1','o2'].forEach(id=>$(id).addEventListener('change',calc));
 }
 </script>
 </div></section>
