@@ -291,9 +291,9 @@ section[id]{scroll-margin-top:76px}
 .person .quote{margin:10px 0 4px;font-size:15.5px;font-weight:700;color:var(--brand-deep);line-height:1.55}
 .person h4{margin:14px 0 0;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.2px}
 .person h4+ul{margin-top:6px}
-.person .quote{grid-column:1/-1;margin:0;font-size:16px;letter-spacing:-.4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.person .quote{grid-column:1/-1;margin:0 0 -8px;font-size:16px;letter-spacing:-.4px}
 .person .pinfo h4:first-of-type{margin-top:12px}
-.person .duty{grid-column:1/-1;border-top:1px solid var(--line);padding-top:4px}
+.person .duty{grid-column:1/-1;margin-top:-6px}
 .person .duty h4{margin-top:12px}
 .person .duty li{white-space:nowrap;letter-spacing:-.3px}
 @media (max-width:1100px){.person .duty li{white-space:normal}}
