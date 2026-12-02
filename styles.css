@@ -300,3 +300,8 @@ section[id]{scroll-margin-top:76px}
 .person{align-content:start}
 .person .pinfo li{letter-spacing:-.4px}
 .calc-opt+.calc-opt{margin-top:18px}
+.brandnote{display:flex;gap:18px;align-items:center;margin-top:22px;padding:18px 20px;border-radius:12px;background:var(--hl)}
+.brandnote img{width:72px;height:72px;border-radius:10px;flex:none}
+.brandnote h3{margin:0 0 6px;font-size:16px;color:var(--brand-deep);letter-spacing:-.3px}
+.brandnote p{margin:0;font-size:14.5px;color:var(--sub);line-height:1.65}
+@media (max-width:480px){.brandnote{align-items:flex-start}.brandnote img{width:56px;height:56px}}
