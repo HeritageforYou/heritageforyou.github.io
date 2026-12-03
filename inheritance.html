@@ -30,13 +30,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202611181703">
+<link rel="stylesheet" href="styles.css?v=202612031830">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 
 <meta name="google-site-verification" content="5lgwe7RFgetMXkqyc2l1Cm2juruPO-6gGKjDF6y0hhU">
 <meta name="naver-site-verification" content="aa8fc622920357b5118a07485a8c0a5c2decef26">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "공제 범위 안이면 신고하지 않아도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "납부할 세금이 없어도 신고하는 편이 유리할 수 있습니다. 신고한 상속재산가액이 나중에 부동산을 팔 때 취득가액이 되어 양도소득세가 달라집니다."}}, {"@type": "Question", "name": "재산을 받지 않으려면 상속포기를 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상속인끼리 협의로 나눌 수 있어서, 상속포기를 하지 않아도 재산을 받지 않을 수 있습니다."}}, {"@type": "Question", "name": "상담료가 따로 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "최초 전화상담은 무료입니다. 필요한 절차와 예상 비용을 먼저 안내해 드립니다."}}, {"@type": "Question", "name": "사무실에 꼭 방문해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "전자계약서로 방문 없이 수임하고, 진행 중에는 카카오톡으로 세무사와 직접 소통합니다. 전국 어디서나 가능합니다."}}]}</script>
 </head>
 <body>
 <header class="hd"><div class="wrap">
@@ -48,40 +49,49 @@
 
 <section class="sec"><div class="wrap">
   <div class="sec-hd">
+    <span class="eyebrow">절차 및 보수</span>
     <h1>상속세 신고는 6단계로 진행됩니다</h1>
     <p>사망신고부터 세무조사까지 보통 1년 이상 걸립니다. 세금이 크게 달라지는 단계는 3번 재산평가와 분할입니다.</p>
   </div>
-  <ol class="tl" aria-label="상속세 신고 6단계 흐름">
-    <li><span class="dot">1</span><b>사망신고</b><em>1개월 안</em></li>
-    <li><span class="dot">2</span><b>재산조회</b><em>3주~3개월</em></li>
-    <li><span class="dot">3</span><b>평가·분할</b><em>신고 전</em></li>
-    <li><span class="dot">4</span><b>등기·취득세</b><em>분할 후</em></li>
-    <li><span class="dot">5</span><b>신고·납부</b><em>6개월 안</em></li>
-    <li><span class="dot">6</span><b>세무조사</b><em>이후 9개월</em></li>
-  </ol>
-  <div class="hs-nav" aria-hidden="true"><span>옆으로 넘겨 보세요</span><button type="button" class="hs-b" data-d="-1">‹</button><button type="button" class="hs-b" data-d="1">›</button></div>
-  <div class="tl-d hs">
-    <p><b>1. 사망신고, 안심상속 신청</b>사망일로부터 1개월 안에 동 행정복지센터에서 사망신고와 함께 재산조회(안심상속 원스톱)를 신청합니다.</p>
-    <p><b>2. 재산조회, 상속인 확정</b>약 3주 뒤 조회 결과를 확인하고 세무사를 선임합니다. 상속포기는 3개월 안에 가정법원에 신청합니다.</p>
-    <p><b>3. 재산평가, 분할 설계</b>평가 방법과 분할 비율에 따라 상속세, 취득세, 나중의 양도세까지 달라지는 가장 중요한 단계입니다.</p>
-    <p><b>4. 협의분할, 취득세, 등기</b>분할협의서를 쓰고 취득세를 낸 뒤 등기합니다. 배우자공제를 받으려면 등기가 필요합니다.</p>
-    <p><b>5. 상속세 신고, 납부</b>사망한 달의 말일부터 6개월 안에 신고합니다. 현금이 부족하면 최대 10년 연부연납을 신청할 수 있습니다.</p>
-    <p><b>6. 세무서 조사, 결정</b>신고기한부터 9개월 안에 세무서가 세액을 확정합니다. 사전증여와 계좌내역이 주로 문제가 됩니다.</p>
+  <p class="tab-hint">단계를 누르면 아래에 자세한 내용이 나옵니다.</p>
+  <div class="tabs" role="tablist" aria-label="상속세 신고 6단계"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false"><small>1 · 1개월 안</small><b>사망신고</b></button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false"><small>2 · 3주~3개월</small><b>재산조회</b></button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="true" class="key"><small>3 · 신고 전</small><b>평가 · 분할</b></button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false"><small>4 · 분할 후</small><b>등기 · 취득세</b></button><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false"><small>5 · 6개월 안</small><b>신고 · 납부</b></button><button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false"><small>6 · 이후 9개월</small><b>세무조사</b></button></div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+    <div class="pn"><b>01</b><span>사망일로부터 1개월 안</span></div>
+    <h3>사망신고, 안심상속 신청</h3>
+    <p>동 행정복지센터에서 사망신고와 함께 재산조회(안심상속 원스톱)를 신청합니다. 신청서의 접수번호는 조회 결과를 확인할 때 필요하니 보관해 두세요.</p>
+    <p class="role"><b>이때 세무사는</b>신청서 작성이나 보관할 내용이 헷갈리시면 전화로 물어보셔도 됩니다.</p>
+  </div>
+<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <div class="pn"><b>02</b><span>3주 ~ 3개월</span></div>
+    <h3>재산조회, 상속인 확정</h3>
+    <p>약 3주 뒤 조회 결과를 확인합니다. 상속포기는 3개월 안에 가정법원에 신청해야 합니다.</p>
+    <p class="role"><b>이때 세무사는</b>선임하기 가장 좋은 시기입니다. 조회 결과를 바탕으로 신고 범위와 예상 보수를 안내합니다.</p>
+  </div>
+<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+    <div class="pn"><b>03</b><span>신고 전 · 가장 중요한 단계</span></div>
+    <h3>재산평가, 분할 설계</h3>
+    <p>평가 방법과 분할 비율에 따라 상속세, 취득세, 나중의 양도세까지 달라집니다.</p>
+    <p class="role"><b>이때 세무사는</b>분할안별 세액을 비교한 중간보고를 드리고, 대표세무사 2인이 교차 검토합니다.</p>
+  </div>
+<div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+    <div class="pn"><b>04</b><span>분할 후</span></div>
+    <h3>협의분할, 취득세, 등기</h3>
+    <p>분할협의서를 쓰고 취득세를 낸 뒤 등기합니다. 배우자공제를 받으려면 등기가 필요합니다.</p>
+    <p class="role"><b>이때 세무사는</b>연계된 법무사 · 감정평가사와 함께 진행해 따로 알아보실 필요가 없습니다.</p>
+  </div>
+<div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+    <div class="pn"><b>05</b><span>사망한 달 말일부터 6개월 안</span></div>
+    <h3>상속세 신고, 납부</h3>
+    <p>현금이 부족하면 최대 10년 연부연납을 신청할 수 있습니다.</p>
+    <p class="role"><b>이때 세무사는</b>신고내역과 세무조사 대비사항을 담은 최종 설계안을 드린 뒤 신고합니다.</p>
+  </div>
+<div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+    <div class="pn"><b>06</b><span>신고기한부터 9개월 안</span></div>
+    <h3>세무서 조사, 결정</h3>
+    <p>세무서가 세액을 확정합니다. 사전증여와 계좌내역이 주로 문제가 됩니다.</p>
+    <p class="role"><b>이때 세무사는</b>신고한 팀이 그대로 조사에 대응합니다(별도 계약).</p>
   </div>
   <p class="flow-more"><a href="guide/inheritance-tax-process.html">단계별 자세한 설명 보기 →</a></p>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-hd"><h2>상속세 신고 전에 읽어볼 글</h2></div>
-  <div class="hs-nav" aria-hidden="true"><span>옆으로 넘겨 보세요</span><button type="button" class="hs-b" data-d="-1">‹</button><button type="button" class="hs-b" data-d="1">›</button></div>
-  <ul class="guides hs">
-    <li><a href="https://blog.naver.com/heritageforyou/224292511323" target="_blank" rel="noopener">상속세 신고 순서, 사망신고부터 세무조사까지 6단계 <small>절차</small></a></li>
-    <li><a href="https://blog.naver.com/heritageforyou/224335498813" target="_blank" rel="noopener">상속세 세무조사, 10년 치 계좌내역 검토가 반드시 필요한 경우 <small>사전증여</small></a></li>
-    <li><a href="https://blog.naver.com/heritageforyou/224298764390" target="_blank" rel="noopener">기준시가로 신고했다가 추징되는 이유, 감정평가가 필수일까? <small>재산 평가</small></a></li>
-    <li><a href="https://blog.naver.com/heritageforyou/224392166394" target="_blank" rel="noopener">상속세 납부방법, 부동산만 상속받았다면 세금은 어떻게 낼까? <small>연부연납</small></a></li>
-    <li><a href="https://blog.naver.com/heritageforyou/224293744528" target="_blank" rel="noopener">상속세 세무사 맡기기 전, 꼭 알아야 할 수임절차와 주의사항 <small>세무사 선택</small></a></li>
-    <li><a href="https://blog.naver.com/heritageforyou/224435444432" target="_blank" rel="noopener">상속세 신고 세무사 보수, 먼저 직접 계산해 보세요 <small>보수</small></a></li>
-  </ul>
 </div></section>
 
 <section class="sec" id="fee"><div class="wrap">
@@ -163,6 +173,16 @@ const calc=()=>{
   </ol>
 </div></section>
 
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sec-hd"><h2>자주 묻는 질문</h2></div>
+  <div class="g-faq">
+    <details><summary>공제 범위 안이면 신고하지 않아도 되나요?</summary><p>납부할 세금이 없어도 신고하는 편이 유리할 수 있습니다. 신고한 상속재산가액이 나중에 부동산을 팔 때 취득가액이 되어 양도소득세가 달라집니다.</p></details>
+    <details><summary>재산을 받지 않으려면 상속포기를 해야 하나요?</summary><p>상속인끼리 협의로 나눌 수 있어서, 상속포기를 하지 않아도 재산을 받지 않을 수 있습니다.</p></details>
+    <details><summary>상담료가 따로 있나요?</summary><p>최초 전화상담은 무료입니다. 필요한 절차와 예상 비용을 먼저 안내해 드립니다.</p></details>
+    <details><summary>사무실에 꼭 방문해야 하나요?</summary><p>전자계약서로 방문 없이 수임하고, 진행 중에는 카카오톡으로 세무사와 직접 소통합니다. 전국 어디서나 가능합니다.</p></details>
+  </div>
+</div></section>
+
 <div class="wrap"><div class="cta">
   <h2>상속세, 세무조사 상담은 세무사가 직접 받습니다</h2>
   <p>최초 전화상담은 무료입니다. 상황을 알려주시면 필요한 절차와 예상 비용을 먼저 안내해 드립니다.</p>
@@ -201,8 +221,7 @@ var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 </script>
 <script>
-document.querySelectorAll('.hs-nav').forEach(function(n){var r=n.nextElementSibling;
- n.querySelectorAll('.hs-b').forEach(function(b){b.addEventListener('click',function(){r.scrollBy({left:(+b.dataset.d)*r.clientWidth*0.8,behavior:'smooth'})})})});
+(function(){var t=document.querySelectorAll('.tabs [role=tab]');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(window.innerWidth<860)document.getElementById(b.getAttribute('aria-controls')).scrollIntoView({behavior:'smooth',block:'nearest'})})})})();
 </script>
 </body>
 </html>
