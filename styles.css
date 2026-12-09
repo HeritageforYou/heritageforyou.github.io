@@ -246,7 +246,7 @@ section.sec{padding:64px 0;border-bottom:1px solid var(--line)}
 .jump{display:inline-block;vertical-align:middle;margin-left:6px;font-size:13px;font-weight:700;color:var(--brand);background:var(--hl);padding:3px 10px;border-radius:999px;text-decoration:none;letter-spacing:0;white-space:nowrap}
 .jump::after{content:" →"}
 .jump:hover{background:var(--brand);color:var(--brand-ink)}
-section[id]{scroll-margin-top:76px}
+section[id],.case[id]{scroll-margin-top:76px}
 
 /* 가로 스크롤 목록 (절차 상세, 읽어볼 글) */
 .hs-nav{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:20px 0 8px}

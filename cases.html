@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612031830">
+<link rel="stylesheet" href="styles.css?v=202612091210">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -173,15 +173,20 @@
   <div class="sec-hd"><h2>기타 세무조사 사례</h2><p>같은 혐의라도 조사대상 선정 사유와 거래 흐름에 따라 대응이 달라지기 때문에, 자료를 내기 전에 쟁점부터 정리합니다.</p></div>
   <div class="grid g2">
     
-<article class="card case" data-k="etc">
+<article class="card case" data-k="etc" id="related-party">
       <div class="htags"><span>#세무조사</span><span>#통합조사</span><span>#특수관계인</span></div>
       <h3>특수관계 법인 저가 판매와 임대료 부인, 본세 2.63억 원 과세 제외</h3>
       <dl>
         <dt>업종</dt><dd>원재료 수입 후 국내 도매 판매 법인</dd>
-        <dt>혐의</dt><dd>특수관계 법인에 시세의 약 60% 단가로 판매(부당행위계산부인, 2.2억 원), 특수관계인에게 지급한 임대료 업무무관 판단(4,300만 원)</dd>
-        <dt>대응</dt><dd>조사기간 중 특수관계인 외 거래가액 전체를 분석하고, 임차 부동산과 매출처 위치를 대조해 업무 관련성을 입증</dd>
+        <dt>혐의</dt><dd>특수관계 법인에 시세의 약 70% 단가로 판매(부당행위계산부인, 법인세·부가가치세 2.6억 원), 특수관계인에게 지급한 임대료 업무무관 판단(4,300만 원)</dd>
+        <dt>대응</dt><dd>특수관계인 외 거래처와의 단위당 단가를 분석해 혐의 거래를 줄이고, 거래 이후 자금흐름으로 거래의 정당한 사유를 입증. 임차 부동산과 매출처 위치를 대조해 임대료의 사업 관련성을 소명</dd>
       </dl>
-      <p class="result">혐의 세액 본세 약 <b>2.63억 원</b>이 과세되지 않았습니다.</p>
+      <table>
+        <tr><th>구분</th><th class="r">세액</th></tr>
+        <tr><td>혐의에 따른 예상세액</td><td class="r">3.03억 원</td></tr>
+        <tr><td>최종 부과세액</td><td class="r">4,000만 원</td></tr>
+      </table>
+      <p class="result">임대료는 전액 인정받아, 예상세액 중 본세 약 <b>2.63억 원</b>이 과세되지 않았습니다.</p>
       <a class="more" href="https://blog.naver.com/heritageforyou/224390796327" target="_blank" rel="noopener">블로그에서 사례 보기</a>
     </article>    <article class="card case" data-k="etc">
       <div class="htags"><span>#세무조사</span><span>#조사사례</span><span>#현금영수증</span></div>
@@ -294,6 +299,7 @@ var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 </script>
 <script>
+window.addEventListener('load',function(){var h=location.hash,t=h&&document.querySelector('.case'+h);if(t){var hd=document.querySelector('.hd');window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-(hd?hd.offsetHeight:0)-12)}});
 (function(){var b=document.querySelectorAll('.filters button'),c=document.querySelectorAll('.case[data-k]'),sec=document.querySelectorAll('[data-sec]');b.forEach(function(x){x.addEventListener('click',function(){var f=x.dataset.f;b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});c.forEach(function(e){e.hidden=!(f==='all'||e.dataset.k===f)});sec.forEach(function(e){e.hidden=e.dataset.sec==='etc'?!(f==='all'||f==='etc'):(f==='etc')})})})})();
 </script>
 </body>
