@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612031830">
+<link rel="stylesheet" href="styles.css?v=202612101900">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -66,7 +66,7 @@
     <h3>재산조회, 상속인 확정</h3>
     <p>약 3주 뒤 조회 결과를 확인합니다. 상속포기는 3개월 안에 가정법원에 신청해야 합니다.</p>
     <p style="margin-top:10px"><a class="jump" style="margin-left:0" href="https://www.fss.or.kr/fss/cvpl/inhCerEc/main.do?menuNo=200010" target="_blank" rel="noopener">안심상속 조회 결과 확인 (금융감독원)</a></p>
-    <p class="role"><b>이때 세무사는</b>선임하기 가장 좋은 시기입니다. 조회 결과를 바탕으로 신고 범위와 예상 보수를 안내합니다.</p>
+    <p class="role"><b>이때 세무사는</b>선임하기 가장 좋은 시기입니다. 조회 결과를 바탕으로 예상 세액과 신고 보수를 <a href="#estimate">견적서</a>로 보내드립니다.</p>
   </div>
 <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
     <div class="pn"><b>03</b><span>신고 전 · 가장 중요한 단계</span></div>
@@ -93,6 +93,25 @@
     <p class="role"><b>이때 세무사는</b>신고한 팀이 그대로 조사에 대응합니다(별도 계약).</p>
   </div>
   <p class="flow-more"><a href="guide/inheritance-tax-process.html">단계별 자세한 설명 보기 →</a></p>
+</div></section>
+
+<section class="sec" id="estimate"><div class="wrap est">
+  <div>
+    <div class="sec-hd" style="margin-bottom:0">
+      <span class="eyebrow">무료상담 후 견적서</span>
+      <h2>상담이 끝나면 예상 세액과 신고 보수를 견적서로 보내드립니다</h2>
+      <p>전화 무료상담에서 들은 재산 내용을 바탕으로, 세무사가 직접 예상 상속세와 신고 보수를 계산해 견적서로 보내드립니다. 말로만 듣고 끝나는 상담이 아니라, 가족과 함께 보며 비교해 볼 수 있는 자료로 남겨 드립니다.</p>
+    </div>
+    <ol>
+      <li><b>전화 무료상담</b> — 상속인, 부동산·금융재산 규모를 대략 알려주세요. 정확한 금액이 없어도 됩니다.</li>
+      <li><b>예상 세액 계산</b> — 기준시가로 신고할 때와 시가(감정가)로 신고할 때를 나눠 상속세와 취득세를 계산합니다.</li>
+      <li><b>견적서 발송</b> — 예상 세액과 신고 보수(부가세 포함)를 한 장으로 정리해 보내드립니다.</li>
+    </ol>
+    <p class="fine" style="margin-top:14px">견적서는 상담 내용을 바탕으로 한 대략적인 금액이며, 자료 확인 후 실제 세액은 달라질 수 있습니다. 견적서를 받으셨다고 수임하셔야 하는 것은 아닙니다.</p>
+  </div>
+  <div class="est-s">
+    <figure><a href="img/estimate-sample1.jpg" target="_blank" rel="noopener"><img src="img/estimate-sample1.jpg" width="1440" height="1590" loading="lazy" alt="상속세 신고 견적서 샘플: 부모 2명 상속, 빌라와 금융재산 합계 기준시가 4억 7천만 원, 예상 상속세 0원(기준시가 신고)에서 1,067만 원(시가 신고)"></a><figcaption>샘플 ① 빌라 + 금융재산, 상속인 부모 2명 (고객 정보는 지웠습니다)</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="sec" id="fee"><div class="wrap">
@@ -180,14 +199,14 @@ const calc=()=>{
   <div class="g-faq">
     <details><summary>공제 범위 안이면 신고하지 않아도 되나요?</summary><p>납부할 세금이 없어도 신고하는 편이 유리할 수 있습니다. 신고한 상속재산가액이 나중에 부동산을 팔 때 취득가액이 되어 양도소득세가 달라집니다.</p></details>
     <details><summary>재산을 받지 않으려면 상속포기를 해야 하나요?</summary><p>상속인끼리 협의로 나눌 수 있어서, 상속포기를 하지 않아도 재산을 받지 않을 수 있습니다.</p></details>
-    <details><summary>상담료가 따로 있나요?</summary><p>최초 전화상담은 무료입니다. 필요한 절차와 예상 비용을 먼저 안내해 드립니다.</p></details>
+    <details><summary>상담료가 따로 있나요?</summary><p>최초 전화상담은 무료입니다. 상담 후 예상 세액과 신고 보수를 정리한 견적서를 보내드립니다.</p></details>
     <details><summary>사무실에 꼭 방문해야 하나요?</summary><p>전자계약서로 방문 없이 수임하고, 진행 중에는 카카오톡으로 세무사와 직접 소통합니다. 전국 어디서나 가능합니다.</p></details>
   </div>
 </div></section>
 
 <div class="wrap"><div class="cta">
   <h2>상속세, 세무조사 상담은 세무사가 직접 받습니다</h2>
-  <p>최초 전화상담은 무료입니다. 상황을 알려주시면 필요한 절차와 예상 비용을 먼저 안내해 드립니다.</p>
+  <p>최초 전화상담은 무료입니다. 상담 후 예상 세액과 신고 보수를 견적서로 보내드립니다. <a href="inheritance.html#estimate" style="color:#fff;font-weight:700">견적서 샘플 보기 →</a></p>
   <div class="btns">
     <a class="btn pri" href="tel:02-6941-1332">전화 무료상담 02-6941-1332</a>
     <a class="btn sec" href="https://forms.gle/SSaCHjCDCBZCVqXTA" target="_blank" rel="noopener">온라인 상담 신청</a>
