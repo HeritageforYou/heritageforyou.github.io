@@ -1,0 +1,80 @@
+# 홈페이지 글을 올리거나 고치면 네이버·Bing에 IndexNow로 변경 알림을 보낸다.
+# - push 시: 이번 커밋에서 바뀐 HTML 중 sitemap.xml에 있는 주소만 전송
+# - 수동 실행(Actions > IndexNow > Run workflow): sitemap.xml 전체 전송
+# 구글은 IndexNow를 지원하지 않으므로 서치콘솔에서 따로 색인 요청한다.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      HOST: hyunyoungtax.com
+      KEY: 1884b7bab518d00bb6effe9d0c8026e9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: 전송할 주소 목록 만들기
+        id: urls
+        run: |
+          # 사이트맵에 있는 주소만 대상으로 한다 (리디렉션·noindex 페이지 제외)
+          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's/<loc>//' -e 's#</loc>##' | sort -u > sitemap_urls.txt
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || ! git rev-parse -q --verify HEAD~1 >/dev/null; then
+            cp sitemap_urls.txt urls.txt
+          else
+            git diff --name-only HEAD~1 HEAD -- '*.html' \
+              | sed -e 's#index\.html$##' -e "s#^#https://${HOST}/#" \
+              | sort -u > changed.txt
+            # 사이트맵이 바뀌었으면(새 글 추가) 새로 생긴 주소도 포함
+            git diff HEAD~1 HEAD -- sitemap.xml | grep -o '^+.*<loc>[^<]*</loc>' \
+              | sed -e 's/.*<loc>//' -e 's#</loc>##' >> changed.txt || true
+            sort -u changed.txt | grep -Fxf sitemap_urls.txt > urls.txt || true
+          fi
+
+          echo "전송 대상:"; cat urls.txt
+          echo "count=$(wc -l < urls.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: GitHub Pages 배포 대기
+        if: steps.urls.outputs.count != '0'
+        run: |
+          # 배포가 끝나 키 파일이 실제 사이트에 올라와야 인증이 통과한다
+          for i in $(seq 1 20); do
+            if curl -fsS "https://${HOST}/${KEY}.txt" | grep -q "${KEY}"; then echo "키 파일 확인"; break; fi
+            sleep 15
+          done
+          sleep 60
+
+      - name: 네이버·Bing에 전송
+        if: steps.urls.outputs.count != '0'
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          host, key = os.environ["HOST"], os.environ["KEY"]
+          urls = [u.strip() for u in open("urls.txt") if u.strip()]
+          body = json.dumps({"host": host, "key": key,
+                             "keyLocation": f"https://{host}/{key}.txt",
+                             "urlList": urls}).encode()
+          failed = False
+          for ep in ["https://searchadvisor.naver.com/indexnow",
+                     "https://www.bing.com/indexnow"]:
+              req = urllib.request.Request(ep, data=body,
+                      headers={"Content-Type": "application/json; charset=utf-8"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      print(ep, r.status)
+              except urllib.error.HTTPError as e:
+                  print(ep, e.code, e.read()[:300])
+                  failed = failed or e.code not in (200, 202)
+          if failed:
+              raise SystemExit(1)
+          EOF
