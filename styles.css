@@ -391,3 +391,12 @@ section[id],.case[id]{scroll-margin-top:76px}
 .est-s{display:grid;gap:16px}.est-s figure{margin:0}.est-s a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.06)}
 .est-s img{display:block;width:100%;height:auto}.est-s figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 @media (max-width:860px){.est{grid-template-columns:minmax(0,1fr)}}
+
+/* 첫 화면 올해 실적 */
+.y26{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin:24px 0 0;padding:16px 20px;background:var(--hl);border-radius:12px;font-size:16px}
+.y26 strong{font-size:30px;line-height:1.2;color:var(--brand);letter-spacing:-.5px}
+.y26 div{flex:1 1 260px}
+.y26 div b,.y26 div span{display:block}
+.y26 b{color:var(--brand-deep)}
+.y26 div span{font-size:15px;color:var(--sub)}
+.y26 a{font-weight:700}
